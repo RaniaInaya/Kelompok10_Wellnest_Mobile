@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_home"
+    android:orientation="vertical">
+
+    <!-- TOOLBAR WELLNEST -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@color/mint"
+        app:title="Add Healthy Meal"
+        app:titleTextColor="@color/ink"
+        app:navigationIconTint="@color/ink" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <!-- KARTU JUDUL -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/panel"
+                app:cardCornerRadius="22dp"
+                app:strokeColor="@color/line"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="What did you eat today?"
+                        android:textColor="@color/ink"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Simpan makanan dan perkiraan kalorinya di Food Journal."
+                        android:textColor="@color/muted"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- MATERI BARU 7: FORM ROOM DATABASE -->
+
+            <!-- 1. NAMA MAKANAN -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutMealName"
+                style="@style/Widget.Wellnest.Field"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:hint="Nama makanan"
+                app:placeholderText="Contoh: Fruit Bowl">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMealName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords"
+                    android:singleLine="true" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- 2. KATEGORI MAKANAN -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutMealCategory"
+                style="@style/Widget.Wellnest.Field"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Kategori makanan"
+                app:placeholderText="Breakfast / Lunch / Dinner">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMealCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords"
+                    android:singleLine="true" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- 3. KALORI MAKANAN -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutMealCalories"
+                style="@style/Widget.Wellnest.Field"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Kalori (kcal)"
+                app:placeholderText="Contoh: 320">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMealCalories"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:singleLine="true" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- 4. CATATAN TAMBAHAN -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/layoutMealNotes"
+                style="@style/Widget.Wellnest.Field"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Catatan tambahan (opsional)"
+                app:placeholderText="Contoh: Sarapan dengan buah segar">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMealNotes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:minLines="3" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- TOMBOL SIMPAN KE ROOM DATABASE -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveMeal"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="24dp"
+                android:backgroundTint="@color/turquoise"
+                android:text="Save Food Journal"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                app:cornerRadius="16dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

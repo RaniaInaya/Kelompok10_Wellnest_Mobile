@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/action_notification"
+        android:icon="@drawable/ic_bell"
+        android:title="Notification"
+        app:showAsAction="always" />
+    <!-- MATERI BARU 5: jalan pintas menuju halaman TabLayout. -->
+    <item xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/action_explore"
+        android:title="Explore Wellnest"
+        app:showAsAction="never" />
+    <!-- MATERI BARU 7: menu shortcut ke Room Food Journal. -->
+    <item xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/action_food_journal"
+        android:title="My Food Journal"
+        app:showAsAction="never" />
+    <item xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/action_logout"
+        android:icon="@drawable/ic_logout"
+        android:title="Log Out"
+        app:showAsAction="never" />
+</menu>

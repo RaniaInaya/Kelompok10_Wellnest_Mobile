@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:allowBackup="false"
+        android:label="Wellnest"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Wellnest">
+        <!-- MATERI BARU 7: dua Activity untuk Room Food Journal dan form tambah makanan. -->
+        <activity android:name=".FoodJournalActivity" android:exported="false" />
+        <activity android:name=".journal.MealFormActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- MATERI MINGGU INI 4: 3 layar Tutorial dengan 3 Activity terpisah. -->
+        <activity android:name=".TutorialNourishActivity" android:exported="false" />
+        <activity android:name=".TutorialMoveActivity" android:exported="false" />
+        <activity android:name=".TutorialGrowActivity" android:exported="false" />
+        <!-- MATERI BARU 5: Activity untuk TabLayout + ViewPager2. -->
+        <activity android:name=".ExploreActivity" android:exported="false" />
+        <activity android:name=".DetailActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".LoginActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SplashScreenActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

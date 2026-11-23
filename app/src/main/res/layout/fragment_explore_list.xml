@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_home">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_header_wafe"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="20dp">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:id="@+id/exploreTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Wellnest Collections"
+                android:textColor="@color/ink"
+                android:textStyle="bold"
+                android:textSize="21sp" />
+            <TextView
+                android:id="@+id/exploreSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Nourish • Move • Grow"
+                android:textColor="@color/muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/exploreHero"
+            android:layout_width="78dp"
+            android:layout_height="78dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ill_nutrition"
+            android:contentDescription="Wellnest section" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/exploreCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="4dp"
+        android:text="6 pilihan untukmu"
+        android:textColor="@color/teal_deep"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- MATERI BARU 6: RecyclerView sesuai fragment_tab_c.xml di modul. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvExplore"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="18dp" />
+</LinearLayout>

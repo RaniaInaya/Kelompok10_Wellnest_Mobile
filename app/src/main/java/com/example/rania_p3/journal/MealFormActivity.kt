@@ -1,0 +1,83 @@
+package com.example.rania_p3.journal
+
+import android.os.Bundle
+import android.view.MenuItem
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.rania_p3.databinding.ActivityMealFormBinding
+import com.example.rania_p3.journal.data.AppDatabase
+import com.example.rania_p3.journal.data.MealEntity
+import kotlinx.coroutines.launch
+
+// MATERI BARU 7: Form Room seperti NoteFormActivity pada praktikum.
+class MealFormActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityMealFormBinding
+    private lateinit var db: AppDatabase
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMealFormBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
+        setSupportActionBar(binding.toolbar)
+        supportActionBar?.apply {
+            title = "Add Healthy Meal"
+            setDisplayHomeAsUpEnabled(true)
+        }
+        db = AppDatabase.getInstance(this)
+        binding.btnSaveMeal.setOnClickListener { saveMeal() }
+    }
+
+    private fun saveMeal() {
+        val name = binding.etMealName.text?.toString()?.trim().orEmpty()
+        val category = binding.etMealCategory.text?.toString()?.trim().orEmpty()
+        val caloriesText = binding.etMealCalories.text?.toString()?.trim().orEmpty()
+        val notes = binding.etMealNotes.text?.toString()?.trim().orEmpty()
+        val calories = caloriesText.toIntOrNull()
+
+        binding.layoutMealName.error = null
+        binding.layoutMealCategory.error = null
+        binding.layoutMealCalories.error = null
+        if (name.isEmpty()) {
+            binding.layoutMealName.error = "Nama makanan wajib diisi"
+            return
+        }
+        if (category.isEmpty()) {
+            binding.layoutMealCategory.error = "Kategori wajib diisi"
+            return
+        }
+        if (calories == null || calories <= 0) {
+            binding.layoutMealCalories.error = "Isi kalori dengan angka lebih dari 0"
+            return
+        }
+
+        binding.btnSaveMeal.isEnabled = false
+        lifecycleScope.launch {
+            try {
+                db.mealDao().insert(
+                    MealEntity(mealName = name, category = category,
+                        calories = calories, notes = notes)
+                )
+                Toast.makeText(this@MealFormActivity, "Catatan makanan disimpan", Toast.LENGTH_SHORT).show()
+                finish()
+            } catch (e: Exception) {
+                binding.btnSaveMeal.isEnabled = true
+                Toast.makeText(this@MealFormActivity, "Gagal menyimpan catatan", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            android.R.id.home -> { onBackPressedDispatcher.onBackPressed(); true }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+}

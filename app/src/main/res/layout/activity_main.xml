@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_home"
+    android:orientation="vertical">
+
+    <!-- TOOLBAR WELLNEST -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="@android:color/transparent"
+        android:paddingStart="8dp"
+        android:paddingEnd="10dp"
+        app:menu="@menu/toolbar_menu"
+        app:title="wellnest."
+        app:titleTextAppearance="@style/Text.WellnestHeading"
+        app:titleTextColor="@color/teal_deep" />
+
+    <!-- FRAME KONTEN UTAMA -->
+    <FrameLayout
+        android:id="@+id/contentFrame"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- BOTTOM NAVIGATION -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="78dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:paddingTop="0dp"
+        android:paddingBottom="4dp"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemIconSize="24dp"
+        app:itemIconTint="@null"
+        app:itemTextColor="@color/teal_deep"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/main_navigation" />
+
+</LinearLayout>

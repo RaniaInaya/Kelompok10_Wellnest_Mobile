@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp" android:height="64dp"
+    android:viewportWidth="360" android:viewportHeight="64">
+    <!-- MATERI MINGGU INI: lekukan ombak (wave) pada bagian bawah header. -->
+    <path android:fillColor="@color/background"
+        android:pathData="M0,20 C55,52 108,9 180,30 C250,52 293,8 360,29 L360,64 L0,64 Z" />
+</vector>

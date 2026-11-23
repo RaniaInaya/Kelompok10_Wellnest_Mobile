@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Six core shades from the Wellnest mint-pastel visual direction -->
+    <color name="mint">#CEF5E7</color>
+    <color name="seafoam">#A7EBD5</color>
+    <color name="turquoise">#43C6C0</color>
+    <color name="aqua">#71ACB5</color>
+    <color name="leaf">#72D9A3</color>
+    <color name="lime">#A8E675</color>
+    <color name="ink">#435961</color>
+    <color name="muted">#68818A</color>
+    <color name="pale">#F3FFF4</color>
+    <color name="background">#EAFBF3</color>
+    <color name="white">#FFFFFF</color>
+    <color name="line">#D2E6DE</color>
+    <color name="panel">#E2FAF4</color>
+    <color name="panel_blue">#D9F3F5</color>
+    <color name="teal_deep">#549BA5</color>
+</resources>

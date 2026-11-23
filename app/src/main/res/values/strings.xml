@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wellnest</string>
+    <string name="welcome">Welcome Back!</string>
+    <string name="tagline">A little space for a healthier you</string>
+    <string name="motto">Nourish • Move • Grow</string>
+    <string name="sign_in">Sign In</string>
+    <string name="username_hint">Username</string>
+    <string name="password_hint">Password</string>
+</resources>
