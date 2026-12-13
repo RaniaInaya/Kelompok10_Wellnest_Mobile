@@ -37,7 +37,12 @@ class FoodJournalFragment : Fragment() {
         }
 
         db = AppDatabase.getInstance(requireContext())
-        adapter = MealJournalAdapter(meals) { meal -> deleteMeal(meal) }
+        adapter = MealJournalAdapter(
+            meals = meals,
+            onEdit = { meal -> editMeal(meal) },
+            onDelete = { meal -> deleteMeal(meal) }
+        )
+
         binding.rvMeals.layoutManager = LinearLayoutManager(requireContext())
         binding.rvMeals.adapter = adapter
         binding.fabAddMeal.setOnClickListener {
@@ -61,6 +66,16 @@ class FoodJournalFragment : Fragment() {
             binding.tvMealCount.text = "${meals.size} catatan tersimpan"
             binding.tvEmptyMeals.visibility = if (meals.isEmpty()) View.VISIBLE else View.GONE
         }
+    }
+
+    private fun editMeal(meal: MealEntity) {
+        val intent = Intent(
+            requireContext(),
+            MealFormActivity::class.java
+        )
+
+        intent.putExtra("mealId", meal.id)
+        startActivity(intent)
     }
 
     private fun deleteMeal(meal: MealEntity) {
