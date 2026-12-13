@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Update
 
 // MATERI BARU 7: DAO Room seperti NoteDao di modul (tampil, simpan, hapus).
 @Dao
@@ -16,4 +17,10 @@ interface MealDao {
 
     @Delete
     suspend fun delete(meal: MealEntity)
+
+    @Update
+    suspend fun update(meal: MealEntity)
+
+    @Query("SELECT * FROM meal_journal WHERE id = :mealId LIMIT 1")
+    suspend fun getById(mealId: Int): MealEntity?
 }

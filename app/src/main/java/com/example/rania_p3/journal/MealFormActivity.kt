@@ -17,6 +17,10 @@ class MealFormActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMealFormBinding
     private lateinit var db: AppDatabase
 
+    private var mealId: Int = -1
+
+    private var existingMeal: MealEntity? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMealFormBinding.inflate(layoutInflater)
@@ -31,8 +35,65 @@ class MealFormActivity : AppCompatActivity() {
             title = "Add Healthy Meal"
             setDisplayHomeAsUpEnabled(true)
         }
+
         db = AppDatabase.getInstance(this)
+
+        mealId = intent.getIntExtra("mealId", -1)
+        val isEdit = mealId != -1
+
+        setSupportActionBar(binding.toolbar)
+        supportActionBar?.apply {
+            title = if (isEdit) "Edit Food Journal" else "Add Healthy Meal"
+            setDisplayHomeAsUpEnabled(true)
+        }
+
+        binding.btnSaveMeal.text =
+            if (isEdit) "Save Changes" else "Save Food Journal"
+
+        if (isEdit) {
+            binding.btnSaveMeal.isEnabled = false
+            loadMealForEdit()
+        }
+
         binding.btnSaveMeal.setOnClickListener { saveMeal() }
+
+    }
+
+    private fun loadMealForEdit() {
+        lifecycleScope.launch {
+            try {
+                val meal = db.mealDao().getById(mealId)
+
+                if (meal == null) {
+                    Toast.makeText(
+                        this@MealFormActivity,
+                        "Catatan tidak ditemukan",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    finish()
+                    return@launch
+                }
+
+                existingMeal = meal
+
+                binding.etMealName.setText(meal.mealName)
+                binding.etMealCategory.setText(meal.category)
+                binding.etMealCalories.setText(
+                    meal.calories.toString()
+                )
+                binding.etMealNotes.setText(meal.notes)
+
+                binding.btnSaveMeal.isEnabled = true
+
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this@MealFormActivity,
+                    "Gagal memuat catatan",
+                    Toast.LENGTH_SHORT
+                ).show()
+                finish()
+            }
+        }
     }
 
     private fun saveMeal() {
@@ -58,18 +119,63 @@ class MealFormActivity : AppCompatActivity() {
             return
         }
 
+        val oldMeal = existingMeal
+        if (mealId != -1 && oldMeal == null) {
+            Toast.makeText(
+                this,
+                "Data edit belum tersedia",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
         binding.btnSaveMeal.isEnabled = false
         lifecycleScope.launch {
             try {
-                db.mealDao().insert(
-                    MealEntity(mealName = name, category = category,
-                        calories = calories, notes = notes)
-                )
-                Toast.makeText(this@MealFormActivity, "Catatan makanan disimpan", Toast.LENGTH_SHORT).show()
+                if (oldMeal != null) {
+                    db.mealDao().update(
+                        oldMeal.copy(
+                            mealName = name,
+                            category = category,
+                            calories = calories,
+                            notes = notes
+                        )
+                    )
+
+                    Toast.makeText(
+                        this@MealFormActivity,
+                        "Catatan berhasil diperbarui",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                } else {
+
+                    // MATERI BARU 7: Menyimpan catatan makanan baru ke Room.
+                    db.mealDao().insert(
+                        MealEntity(
+                            mealName = name,
+                            category = category,
+                            calories = calories,
+                            notes = notes
+                        )
+                    )
+
+                    Toast.makeText(
+                        this@MealFormActivity,
+                        "Catatan makanan disimpan",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
                 finish()
+
             } catch (e: Exception) {
                 binding.btnSaveMeal.isEnabled = true
-                Toast.makeText(this@MealFormActivity, "Gagal menyimpan catatan", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this@MealFormActivity,
+                    "Gagal menyimpan catatan",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }

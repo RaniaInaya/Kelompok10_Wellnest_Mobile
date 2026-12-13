@@ -11,6 +11,7 @@ import com.example.rania_p3.R
 import com.example.rania_p3.adapter.WellnessAdapter
 import com.example.rania_p3.data.WellnessItem
 import com.example.rania_p3.databinding.FragmentCatalogBinding
+import com.example.rania_p3.WorkoutHistoryActivity
 
 class WorkoutFragment : Fragment() {
     private var _binding: FragmentCatalogBinding? = null
@@ -38,9 +39,11 @@ class WorkoutFragment : Fragment() {
         binding.filterOne.text = "Light"
         binding.filterTwo.text = "Cardio"
         binding.filterThree.text = "Strength"
+
         // MATERI MINGGU INI 1: ChipGroup. Pilihan aktif otomatis berpindah warna.
         binding.filterChipGroup.check(R.id.filterAll)
         showList(data)
+
         binding.filterChipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
             val pilihan = if (checkedIds.isEmpty()) R.id.filterAll else checkedIds[0]
             val kategori = when (pilihan) {
@@ -49,28 +52,47 @@ class WorkoutFragment : Fragment() {
                 R.id.filterThree -> "Strength"
                 else -> "All"
             }
+
             showList(filterKategori(kategori))
         }
+
         binding.listWellness.setOnItemClickListener { _, _, position, _ ->
             val item = binding.listWellness.adapter.getItem(position) as WellnessItem
+
             val pindah = Intent(requireContext(), DetailActivity::class.java)
+
             pindah.putExtra("title", item.title)
             pindah.putExtra("subtitle", item.subtitle)
             pindah.putExtra("detail", item.description)
             pindah.putExtra("info", item.info)
             pindah.putExtra("emoji", item.emoji)
             pindah.putExtra("type", "workout")
+
             startActivity(pindah)
         }
+
+        binding.btnWorkoutHistory.visibility = View.VISIBLE
+
+        binding.btnWorkoutHistory.setOnClickListener {
+            startActivity(
+                Intent(
+                    requireContext(),
+                    WorkoutHistoryActivity::class.java
+                )
+            )
+        }
     }
+
     // Seperti latihan ListView: gunakan for + if untuk menentukan data yang tampil.
     private fun filterKategori(kategori: String): List<WellnessItem> {
         val hasil = mutableListOf<WellnessItem>()
+
         for (item in data) {
             if (kategori == "All" || item.category == kategori) {
                 hasil.add(item)
             }
         }
+
         return hasil
     }
 
@@ -78,5 +100,9 @@ class WorkoutFragment : Fragment() {
         binding.listWellness.adapter = WellnessAdapter(requireContext(), items)
         binding.listCount.text = "${items.size} aktivitas pilihan"
     }
-    override fun onDestroyView() { _binding = null; super.onDestroyView() }
+
+    override fun onDestroyView() {
+        _binding = null;
+        super.onDestroyView()
+    }
 }

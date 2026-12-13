@@ -11,6 +11,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 // MATERI BARU 7: RecyclerView Adapter + ViewHolder, pola NoteAdapter di modul.
 class MealJournalAdapter(
     private val meals: List<MealEntity>,
+    private val onEdit: (MealEntity) -> Unit,
     private val onDelete: (MealEntity) -> Unit
 ) : RecyclerView.Adapter<MealJournalAdapter.MealViewHolder>() {
 
@@ -37,6 +38,10 @@ class MealJournalAdapter(
                 .setPositiveButton("Hapus") { _, _ -> onDelete(meal) }
                 .setNegativeButton("Batal", null)
                 .show()
+        }
+
+        holder.binding.btnEditFood.setOnClickListener {
+            onEdit(meal)
         }
     }
 
