@@ -1,0 +1,20 @@
+
+# Gradle
+.gradle/
+.gradle.kts/
+**/build/
+
+# Android Studio
+.idea/caches/
+.idea/.name
+*.iml
+
+# Kotlin cache
+.kotlin/
+
+# Local configuration
+local.properties
+
+# System files
+.DS_Store
+Thumbs.db
