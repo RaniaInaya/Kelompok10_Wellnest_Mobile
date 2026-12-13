@@ -16,6 +16,10 @@ import kotlinx.coroutines.launch
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import androidx.core.widget.doAfterTextChanged
+import android.app.DatePickerDialog
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 // MATERI BARU 7: sama seperti NoteFragment pada modul: RecyclerView, FAB dan DAO.
 class FoodJournalFragment : Fragment() {
@@ -26,6 +30,8 @@ class FoodJournalFragment : Fragment() {
     private val meals = mutableListOf<MealEntity>()
 
     private val allMeals = mutableListOf<MealEntity>()
+
+    private val selectedDate = Calendar.getInstance()
 
     private var searchQuery = ""
     private var selectedCategory = "Semua kategori"
@@ -88,6 +94,10 @@ class FoodJournalFragment : Fragment() {
                     applyFilters()
                 }
             }
+
+        binding.btnSummaryDate.setOnClickListener {
+            showSummaryDatePicker()
+        }
     }
 
     // Setelah kembali dari Form, daftar dibaca ulang dari database Room.
@@ -167,6 +177,72 @@ class FoodJournalFragment : Fragment() {
             if (meals.isEmpty()) View.VISIBLE else View.GONE
     }
 
+    private fun showSummaryDatePicker() {
+
+        val year = selectedDate.get(Calendar.YEAR)
+        val month = selectedDate.get(Calendar.MONTH)
+        val day = selectedDate.get(Calendar.DAY_OF_MONTH)
+
+        DatePickerDialog(
+            requireContext(),
+            { _, selectedYear, selectedMonth, selectedDay ->
+
+                selectedDate.set(
+                    selectedYear,
+                    selectedMonth,
+                    selectedDay
+                )
+
+                updateDailySummary()
+            },
+            year,
+            month,
+            day
+        ).show()
+    }
+
+    private fun updateDailySummary() {
+
+        if (_binding == null) return
+
+        // Menentukan awal tanggal yang dipilih.
+        val startDate = selectedDate.clone() as Calendar
+
+        startDate.set(Calendar.HOUR_OF_DAY, 0)
+        startDate.set(Calendar.MINUTE, 0)
+        startDate.set(Calendar.SECOND, 0)
+        startDate.set(Calendar.MILLISECOND, 0)
+
+        // Menentukan awal hari berikutnya.
+        val endDate = startDate.clone() as Calendar
+        endDate.add(Calendar.DAY_OF_MONTH, 1)
+
+        // Mengambil catatan yang dibuat pada tanggal tersebut.
+        val dailyMeals = allMeals.filter { meal ->
+            meal.createdAt >= startDate.timeInMillis &&
+                    meal.createdAt < endDate.timeInMillis
+        }
+
+        // Menghitung jumlah makanan dan total kalori.
+        val mealCount = dailyMeals.size
+        val totalCalories = dailyMeals.sumOf {
+            it.calories.toLong()
+        }
+
+        // Menampilkan tanggal yang dipilih.
+        val dateFormat = SimpleDateFormat(
+            "dd MMMM yyyy",
+            Locale("id", "ID")
+        )
+
+        binding.btnSummaryDate.text =
+            dateFormat.format(startDate.time)
+
+        // Menampilkan hasil perhitungan.
+        binding.tvDailyMealCount.text = mealCount.toString()
+        binding.tvDailyCalories.text = "$totalCalories kcal"
+    }
+
     private fun fetchMeals() {
         viewLifecycleOwner.lifecycleScope.launch {
 
@@ -178,8 +254,8 @@ class FoodJournalFragment : Fragment() {
             allMeals.addAll(result)
 
             setupCategoryFilter()
-
             applyFilters()
+            updateDailySummary()
         }
     }
 
