@@ -29,13 +29,13 @@ abstract class AppDatabase : RoomDatabase() {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL(
                     """
-                    CREATE TABLE IF NOT EXISTS `workout_history` (
-                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
-                        `workoutName` TEXT NOT NULL,
-                        `durationMinutes` INTEGER NOT NULL,
-                        `completedAt` INTEGER NOT NULL
-                    )
-                    """.trimIndent()
+            CREATE TABLE IF NOT EXISTS workout_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                title TEXT NOT NULL,
+                durationMinutes INTEGER NOT NULL,
+                completedAt INTEGER NOT NULL
+            )
+            """.trimIndent()
                 )
             }
         }

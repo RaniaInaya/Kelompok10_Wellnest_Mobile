@@ -12,9 +12,14 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
         android:text="←  Back"
         android:textColor="@color/teal_deep"
         android:textSize="17sp"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackground"
         android:contentDescription="Kembali" />
 
     <TextView

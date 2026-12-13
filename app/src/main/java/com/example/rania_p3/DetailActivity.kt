@@ -12,6 +12,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.rania_p3.journal.data.AppDatabase
 import com.example.rania_p3.journal.data.WorkoutHistoryEntity
 import kotlinx.coroutines.launch
+import android.util.Log
 
 // Sama seperti MessageActivity praktikum: menerima data lewat Intent extras.
 class DetailActivity : AppCompatActivity() {
@@ -123,8 +124,16 @@ class DetailActivity : AppCompatActivity() {
                     Snackbar.LENGTH_LONG
                 ).show()
 
+
             } catch (e: Exception) {
                 binding.detailDone.isEnabled = true
+
+                // FITUR 4: Menampilkan penyebab kegagalan Room di Logcat.
+                Log.e(
+                    "WORKOUT_HISTORY",
+                    "Gagal menyimpan riwayat workout",
+                    e
+                )
 
                 Toast.makeText(
                     this@DetailActivity,
@@ -132,6 +141,7 @@ class DetailActivity : AppCompatActivity() {
                     Toast.LENGTH_SHORT
                 ).show()
             }
+
         }
     }
 }
