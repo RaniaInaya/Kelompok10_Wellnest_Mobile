@@ -12,7 +12,8 @@ import androidx.lifecycle.lifecycleScope
 import com.example.rania_p3.journal.data.AppDatabase
 import com.example.rania_p3.journal.data.WorkoutHistoryEntity
 import kotlinx.coroutines.launch
-import android.util.Log
+import android.content.Intent
+import android.view.View
 
 // Sama seperti MessageActivity praktikum: menerima data lewat Intent extras.
 class DetailActivity : AppCompatActivity() {
@@ -76,6 +77,20 @@ class DetailActivity : AppCompatActivity() {
                         Toast.LENGTH_SHORT).show()
                 }.show()
         }
+
+        binding.btnWorkoutTutorial.visibility =
+            if (type == "workout") View.VISIBLE else View.GONE
+
+        binding.btnWorkoutTutorial.setOnClickListener {
+            val intent = Intent(
+                this,
+                WorkoutWebViewActivity::class.java
+            )
+
+            intent.putExtra("workoutTitle", title)
+            startActivity(intent)
+        }
+
     }
 
     private fun saveWorkoutHistory(title: String) {
@@ -127,13 +142,6 @@ class DetailActivity : AppCompatActivity() {
 
             } catch (e: Exception) {
                 binding.detailDone.isEnabled = true
-
-                // FITUR 4: Menampilkan penyebab kegagalan Room di Logcat.
-                Log.e(
-                    "WORKOUT_HISTORY",
-                    "Gagal menyimpan riwayat workout",
-                    e
-                )
 
                 Toast.makeText(
                     this@DetailActivity,
