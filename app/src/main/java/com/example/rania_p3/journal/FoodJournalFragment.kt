@@ -13,6 +13,9 @@ import com.example.rania_p3.databinding.FragmentFoodJournalBinding
 import com.example.rania_p3.journal.data.AppDatabase
 import com.example.rania_p3.journal.data.MealEntity
 import kotlinx.coroutines.launch
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import androidx.core.widget.doAfterTextChanged
 
 // MATERI BARU 7: sama seperti NoteFragment pada modul: RecyclerView, FAB dan DAO.
 class FoodJournalFragment : Fragment() {
@@ -21,6 +24,11 @@ class FoodJournalFragment : Fragment() {
     private lateinit var db: AppDatabase
     private lateinit var adapter: MealJournalAdapter
     private val meals = mutableListOf<MealEntity>()
+
+    private val allMeals = mutableListOf<MealEntity>()
+
+    private var searchQuery = ""
+    private var selectedCategory = "Semua kategori"
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -48,6 +56,38 @@ class FoodJournalFragment : Fragment() {
         binding.fabAddMeal.setOnClickListener {
             startActivity(Intent(requireContext(), MealFormActivity::class.java))
         }
+
+        binding.etSearchMeal.doAfterTextChanged { text ->
+            searchQuery = text?.toString().orEmpty()
+            applyFilters()
+        }
+
+        setupCategoryFilter()
+
+        binding.spinnerMealCategory.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+
+                override fun onItemSelected(
+                    parent: AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    selectedCategory = parent
+                        ?.getItemAtPosition(position)
+                        ?.toString()
+                        ?: "Semua kategori"
+
+                    applyFilters()
+                }
+
+                override fun onNothingSelected(
+                    parent: AdapterView<*>?
+                ) {
+                    selectedCategory = "Semua kategori"
+                    applyFilters()
+                }
+            }
     }
 
     // Setelah kembali dari Form, daftar dibaca ulang dari database Room.
@@ -56,15 +96,90 @@ class FoodJournalFragment : Fragment() {
         if (_binding != null) fetchMeals()
     }
 
+    private fun setupCategoryFilter() {
+
+        val categories = listOf("Semua kategori") +
+                allMeals.map { it.category.trim() }
+                    .filter { it.isNotEmpty() }
+                    .distinct()
+                    .sorted()
+
+        val spinnerAdapter = ArrayAdapter(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            categories
+        )
+
+        spinnerAdapter.setDropDownViewResource(
+            android.R.layout.simple_spinner_dropdown_item
+        )
+
+        binding.spinnerMealCategory.adapter = spinnerAdapter
+
+        val selectedIndex = categories.indexOf(selectedCategory)
+
+        if (selectedIndex >= 0) {
+            binding.spinnerMealCategory.setSelection(selectedIndex)
+        } else {
+            selectedCategory = "Semua kategori"
+            binding.spinnerMealCategory.setSelection(0)
+        }
+    }
+
+    private fun applyFilters() {
+
+        if (_binding == null || !::adapter.isInitialized) return
+
+        val filteredMeals = allMeals.filter { meal ->
+
+            val matchesName = meal.mealName.contains(
+                searchQuery.trim(),
+                ignoreCase = true
+            )
+
+            val matchesCategory =
+                selectedCategory == "Semua kategori" ||
+                        meal.category.equals(
+                            selectedCategory,
+                            ignoreCase = true
+                        )
+
+            matchesName && matchesCategory
+        }
+
+        meals.clear()
+        meals.addAll(filteredMeals)
+
+        adapter.notifyDataSetChanged()
+
+        binding.tvMealCount.text =
+            "${meals.size} dari ${allMeals.size} catatan ditampilkan"
+
+        binding.tvEmptyMeals.text =
+            if (allMeals.isEmpty()) {
+                "Belum ada catatan makanan.\n" +
+                        "Tekan + untuk menyimpan menu pertamamu ♡"
+            } else {
+                "Tidak ada catatan yang sesuai dengan pencarian."
+            }
+
+        binding.tvEmptyMeals.visibility =
+            if (meals.isEmpty()) View.VISIBLE else View.GONE
+    }
+
     private fun fetchMeals() {
         viewLifecycleOwner.lifecycleScope.launch {
+
             val result = db.mealDao().getAll()
+
             if (_binding == null) return@launch
-            meals.clear()
-            meals.addAll(result)
-            adapter.notifyDataSetChanged()
-            binding.tvMealCount.text = "${meals.size} catatan tersimpan"
-            binding.tvEmptyMeals.visibility = if (meals.isEmpty()) View.VISIBLE else View.GONE
+
+            allMeals.clear()
+            allMeals.addAll(result)
+
+            setupCategoryFilter()
+
+            applyFilters()
         }
     }
 
