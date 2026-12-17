@@ -84,6 +84,23 @@
         android:visibility="gone"
         app:cornerRadius="14dp" />
 
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnOnlineMeals"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="17dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="17dp"
+        android:minHeight="48dp"
+        android:backgroundTint="@color/teal_deep"
+        android:text="Explore Online Meals"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:visibility="gone"
+        app:cornerRadius="14dp" />
+
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnWorkoutHistory"
         android:layout_width="match_parent"

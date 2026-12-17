@@ -12,6 +12,8 @@ import com.example.rania_p3.R
 import com.example.rania_p3.adapter.WellnessAdapter
 import com.example.rania_p3.data.WellnessItem
 import com.example.rania_p3.databinding.FragmentCatalogBinding
+import com.example.rania_p3.online.OnlineMealsActivity
+
 
 class NutritionFragment : Fragment() {
     private var _binding: FragmentCatalogBinding? = null
@@ -38,6 +40,18 @@ class NutritionFragment : Fragment() {
         binding.btnFoodJournal.setOnClickListener {
             startActivity(Intent(requireContext(), FoodJournalActivity::class.java))
         }
+
+        binding.btnOnlineMeals.visibility = View.VISIBLE
+
+        binding.btnOnlineMeals.setOnClickListener {
+            startActivity(
+                Intent(
+                    requireContext(),
+                    OnlineMealsActivity::class.java
+                )
+            )
+        }
+
         binding.catalogTitle.text = "Healthy Nutrition"
         binding.catalogSubtitle.text = "Eat well, feel good. Discover simple healthy meals."
         binding.catalogHero.setImageResource(R.drawable.ill_nutrition)

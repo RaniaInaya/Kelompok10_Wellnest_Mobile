@@ -49,6 +49,9 @@ dependencies {
     implementation("androidx.viewpager2:viewpager2:1.1.0")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
 
     // MATERI BARU 7: sama seperti modul NoteEntity/NoteDao/AppDatabase.
     // Modul memakai Room 2.8.4; runtime dan compiler harus berversi sama.

@@ -69,6 +69,14 @@
         </activity>
 
         <activity
+            android:name=".online.OnlineMealsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".online.RecipeDetailActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".WorkoutWebViewActivity"
             android:exported="false" />
 
