@@ -81,6 +81,14 @@
 
         <!-- FITUR 5: Activity untuk menampilkan tutorial Workout melalui WebView. -->
         <activity
+            android:name=".online.OnlineMealsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".online.RecipeDetailActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".WorkoutWebViewActivity"
             android:exported="false" />
 
