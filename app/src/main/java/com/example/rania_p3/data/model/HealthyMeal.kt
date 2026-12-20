@@ -1,4 +1,3 @@
-
 package com.example.rania_p3.data.model
 
 import com.google.gson.annotations.SerializedName

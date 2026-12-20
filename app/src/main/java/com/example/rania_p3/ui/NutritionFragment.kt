@@ -14,7 +14,6 @@ import com.example.rania_p3.data.WellnessItem
 import com.example.rania_p3.databinding.FragmentCatalogBinding
 import com.example.rania_p3.online.OnlineMealsActivity
 
-
 class NutritionFragment : Fragment() {
     private var _binding: FragmentCatalogBinding? = null
     private val binding get() = _binding!!

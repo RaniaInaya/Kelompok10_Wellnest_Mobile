@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -23,6 +24,16 @@
         <!-- FITUR 4: Activity untuk menampilkan riwayat aktivitas Workout. -->
         <activity
             android:name=".WorkoutHistoryActivity"
+            android:exported="false" />
+
+        <!-- FITUR ONLINE MEALS: Activity untuk menampilkan resep makanan dari Supabase. -->
+        <activity
+            android:name=".online.OnlineMealsActivity"
+            android:exported="false" />
+
+        <!-- FITUR ONLINE MEALS: Activity untuk menampilkan detail resep makanan. -->
+        <activity
+            android:name=".online.RecipeDetailActivity"
             android:exported="false" />
 
         <!-- MATERI MINGGU INI 4: 3 layar Tutorial dengan 3 Activity terpisah. -->
@@ -68,6 +79,7 @@
 
         </activity>
 
+        <!-- FITUR 5: Activity untuk menampilkan tutorial Workout melalui WebView. -->
         <activity
             android:name=".online.OnlineMealsActivity"
             android:exported="false" />
